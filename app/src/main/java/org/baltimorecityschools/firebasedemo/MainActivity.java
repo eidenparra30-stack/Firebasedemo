@@ -3,6 +3,7 @@ package org.baltimorecityschools.firebasedemo;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -18,6 +19,7 @@ public class MainActivity extends AppCompatActivity {
 
     TextView messageTV;
     Button sendBTN;
+    EditText nameET;
     Button retrieveBTN;
     FirebaseDatabase database;
     DatabaseReference myRef;
@@ -30,16 +32,18 @@ public class MainActivity extends AppCompatActivity {
         messageTV = (TextView) findViewById(R.id.messageTV);
         sendBTN = (Button) findViewById(R.id.sendBTN);
         retrieveBTN = (Button) findViewById(R.id.retrieveBTN);
+        nameET = (EditText) findViewById(R.id.nameET);
 
         sendBTN.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Write a message to the database
-               database = FirebaseDatabase.getInstance();
-               myRef = database.getReference("message");
-               myRef.setValue("Hello, World!");
 
+                String name = nameET.getText().toString();
 
+                database = FirebaseDatabase.getInstance();
+                myRef = database.getReference("message");
+
+                myRef.setValue(name);
             }
         });
 

@@ -7,6 +7,14 @@
     android:layout_gravity="center"
     android:gravity="center">
 
+    <EditText
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="your name"
+        android:textSize="20dp"
+        android:id="@+id/nameET"/>
+
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -40,6 +48,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Hello!"
+        android:textSize="20sp"
         android:id="@+id/messageTV"
         />
 
